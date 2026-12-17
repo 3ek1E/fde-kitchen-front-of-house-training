@@ -1,0 +1,387 @@
+[
+  {
+    "name": "fastapi",
+    "version": "0.136.1",
+    "direct": true,
+    "license": "MIT",
+    "purl": "pkg:pypi/fastapi@0.136.1",
+    "lookup": "URLError"
+  },
+  {
+    "name": "uvicorn",
+    "version": "0.47.0",
+    "direct": true,
+    "license": "BSD-3-Clause",
+    "purl": "pkg:pypi/uvicorn@0.47.0",
+    "vulnerabilities": [],
+    "lookup": "success"
+  },
+  {
+    "name": "PyJWT",
+    "version": "2.15.1",
+    "direct": true,
+    "license": "MIT",
+    "purl": "pkg:pypi/pyjwt@2.15.1",
+    "lookup": "URLError"
+  },
+  {
+    "name": "pwdlib",
+    "version": "0.4.2",
+    "direct": true,
+    "license": "NOASSERTION",
+    "purl": "pkg:pypi/pwdlib@0.4.2",
+    "vulnerabilities": [],
+    "lookup": "success"
+  },
+  {
+    "name": "httpx",
+    "version": "0.28.1",
+    "direct": true,
+    "license": "BSD-3-Clause",
+    "purl": "pkg:pypi/httpx@0.28.1",
+    "vulnerabilities": [],
+    "lookup": "success"
+  },
+  {
+    "name": "scikit-learn",
+    "version": "1.9.0",
+    "direct": true,
+    "license": "BSD-3-Clause",
+    "purl": "pkg:pypi/scikit-learn@1.9.0",
+    "lookup": "URLError"
+  },
+  {
+    "name": "python-dotenv",
+    "version": "1.2.4",
+    "direct": true,
+    "license": "BSD-3-Clause",
+    "purl": "pkg:pypi/python-dotenv@1.2.4",
+    "lookup": "URLError"
+  },
+  {
+    "name": "pytest",
+    "version": "9.2.0",
+    "direct": true,
+    "license": "MIT",
+    "purl": "pkg:pypi/pytest@9.2.0",
+    "vulnerabilities": [],
+    "lookup": "success"
+  },
+  {
+    "name": "starlette",
+    "version": "1.0.0",
+    "direct": false,
+    "license": "BSD-3-Clause",
+    "purl": "pkg:pypi/starlette@1.0.0",
+    "lookup": "URLError"
+  },
+  {
+    "name": "pydantic",
+    "version": "2.13.4",
+    "direct": false,
+    "license": "MIT",
+    "purl": "pkg:pypi/pydantic@2.13.4",
+    "lookup": "URLError"
+  },
+  {
+    "name": "typing_extensions",
+    "version": "4.15.0",
+    "direct": false,
+    "license": "PSF-2.0",
+    "purl": "pkg:pypi/typing-extensions@4.15.0",
+    "vulnerabilities": [],
+    "lookup": "success"
+  },
+  {
+    "name": "typing-inspection",
+    "version": "0.4.2",
+    "direct": false,
+    "license": "MIT",
+    "purl": "pkg:pypi/typing-inspection@0.4.2",
+    "vulnerabilities": [],
+    "lookup": "success"
+  },
+  {
+    "name": "annotated-doc",
+    "version": "0.0.4",
+    "direct": false,
+    "license": "MIT",
+    "purl": "pkg:pypi/annotated-doc@0.0.4",
+    "vulnerabilities": [],
+    "lookup": "success"
+  },
+  {
+    "name": "click",
+    "version": "8.4.0",
+    "direct": false,
+    "license": "BSD-3-Clause",
+    "purl": "pkg:pypi/click@8.4.0",
+    "lookup": "URLError"
+  },
+  {
+    "name": "h11",
+    "version": "0.16.0",
+    "direct": false,
+    "license": "MIT",
+    "purl": "pkg:pypi/h11@0.16.0",
+    "lookup": "URLError"
+  },
+  {
+    "name": "argon2-cffi",
+    "version": "25.1.0",
+    "direct": false,
+    "license": "MIT",
+    "purl": "pkg:pypi/argon2-cffi@25.1.0",
+    "vulnerabilities": [],
+    "lookup": "success"
+  },
+  {
+    "name": "anyio",
+    "version": "4.13.0",
+    "direct": false,
+    "license": "MIT",
+    "purl": "pkg:pypi/anyio@4.13.0",
+    "vulnerabilities": [
+      {
+        "aliases": [
+          "CVE-2026-63374"
+        ],
+        "details": "### Impact\nServices using internationalized (non-ASCII) domain names are potentially vulnerable to TLS connections made from AnyIO's `connect_tcp()` or directly via `TLSStream.wrap()` where the connection has (through other means) been hijacked and redirected to a malicious server. The attacker would obtain a legitimate certificate using the IDNA 2003 encoded version of the domain name and offer it to the connecting client, making the certificate validate properly on the client's end.\n\n### Patches\nThe vulnerability will be patched in v4.14.2.\n\n### Workarounds\nEncode host names via the `idna` package prior to connecting.",
+        "fixed_in": [
+          "4.14.2"
+        ],
+        "id": "GHSA-82r6-8w77-94w6",
+        "link": "https://osv.dev/vulnerability/GHSA-82r6-8w77-94w6",
+        "source": "osv",
+        "summary": null,
+        "withdrawn": null
+      },
+      {
+        "aliases": [
+          "CVE-2026-64847"
+        ],
+        "details": "### Impact\nAnyIO starts process-pool workers with stderr connected to a pipe but never drains that pipe. The worker redirects stdin and stdout to /dev/null to protect its protocol, but does not redirect stderr even though the documentation says all three standard streams are redirected. Worker code that writes enough attacker-influenced data to stderr can fill the pipe, block before returning the stdout protocol response, and wedge the awaiting process-pool call.\n\nAnyone who runs untrusted or faulty code that writes too much to `stderr` is at risk.\n\n### Patches\nThis vulnerability will be patched in v4.14.2.\n\n### Workarounds\nClosing `sys.stderr` in the target function should at least prevent the deadlock.",
+        "fixed_in": [
+          "4.14.2"
+        ],
+        "id": "GHSA-5p39-cfhj-2xmp",
+        "link": "https://osv.dev/vulnerability/GHSA-5p39-cfhj-2xmp",
+        "source": "osv",
+        "summary": null,
+        "withdrawn": null
+      },
+      {
+        "aliases": [
+          "CVE-2026-63374",
+          "GHSA-82r6-8w77-94w6"
+        ],
+        "details": "### Impact\nServices using internationalized (non-ASCII) domain names are potentially vulnerable to TLS connections made from AnyIO's `connect_tcp()` or directly via `TLSStream.wrap()` where the connection has (through other means) been hijacked and redirected to a malicious server. The attacker would obtain a legitimate certificate using the IDNA 2003 encoded version of the domain name and offer it to the connecting client, making the certificate validate properly on the client's end.\n\n### Patches\nThe vulnerability will be patched in v4.14.2.\n\n### Workarounds\nEncode host names via the `idna` package prior to connecting.",
+        "fixed_in": [
+          "4.14.2"
+        ],
+        "id": "PYSEC-2026-4025",
+        "link": "https://osv.dev/vulnerability/PYSEC-2026-4025",
+        "source": "osv",
+        "summary": null,
+        "withdrawn": null
+      },
+      {
+        "aliases": [
+          "CVE-2026-64847",
+          "GHSA-5p39-cfhj-2xmp"
+        ],
+        "details": "### Impact\nAnyIO starts process-pool workers with stderr connected to a pipe but never drains that pipe. The worker redirects stdin and stdout to /dev/null to protect its protocol, but does not redirect stderr even though the documentation says all three standard streams are redirected. Worker code that writes enough attacker-influenced data to stderr can fill the pipe, block before returning the stdout protocol response, and wedge the awaiting process-pool call.\n\nAnyone who runs untrusted or faulty code that writes too much to `stderr` is at risk.\n\n### Patches\nThis vulnerability will be patched in v4.14.2.\n\n### Workarounds\nClosing `sys.stderr` in the target function should at least prevent the deadlock.",
+        "fixed_in": [
+          "4.14.2"
+        ],
+        "id": "PYSEC-2026-4024",
+        "link": "https://osv.dev/vulnerability/PYSEC-2026-4024",
+        "source": "osv",
+        "summary": null,
+        "withdrawn": null
+      }
+    ],
+    "lookup": "success"
+  },
+  {
+    "name": "certifi",
+    "version": "2026.4.22",
+    "direct": false,
+    "license": "MPL-2.0",
+    "purl": "pkg:pypi/certifi@2026.4.22",
+    "vulnerabilities": [
+      {
+        "aliases": [
+          "PYSEC-2026-4320"
+        ],
+        "details": "Certifi versions before 2026.10.18 include the `emSign ECC Root CA - G3` root certificate in their bundled CA store. Eight eMudhra intermediate CA certificates that chain to this root have compromised private keys and the CA has revoked them. \n\nAn attacker with one of the compromised keys can issue valid-looking certificates for any hostname. If the attacker is also on-path, they can intercept or modify TLS traffic from clients that trust the certifi bundle. Examples include `requests`, `urllib3` and `pip`, and the Python.org macOS installer.\n\nCertifi 2026.10.18 removed all emSign roots from the bundle. Certifi 2026.10.19 restored the emSign roots that are not affected. Upgrade to 2026.10.19 or later, and rebuild container images that vendor certifi.",
+        "fixed_in": [
+          "2026.10.18"
+        ],
+        "id": "GHSA-6q48-6c7w-9gw2",
+        "link": "https://osv.dev/vulnerability/GHSA-6q48-6c7w-9gw2",
+        "source": "osv",
+        "summary": null,
+        "withdrawn": null
+      },
+      {
+        "aliases": [
+          "GHSA-6q48-6c7w-9gw2"
+        ],
+        "details": "Certifi versions before 2026.10.18 include the `emSign ECC Root CA - G3` root certificate in their bundled CA store. Eight eMudhra intermediate CA certificates that chain to this root have compromised private keys and the CA has revoked them. \n\nAn attacker with one of the compromised keys can issue valid-looking certificates for any hostname. If the attacker is also on-path, they can intercept or modify TLS traffic from clients that trust the certifi bundle. Examples include `requests`, `urllib3` and `pip`, and the Python.org macOS installer.\n\nCertifi 2026.10.18 removed all emSign roots from the bundle. Certifi 2026.10.19 restored the emSign roots that are not affected. Upgrade to 2026.10.19 or later, and rebuild container images that vendor certifi.",
+        "fixed_in": [
+          "2026.10.18"
+        ],
+        "id": "PYSEC-2026-4320",
+        "link": "https://osv.dev/vulnerability/PYSEC-2026-4320",
+        "source": "osv",
+        "summary": null,
+        "withdrawn": null
+      }
+    ],
+    "lookup": "success"
+  },
+  {
+    "name": "httpcore",
+    "version": "1.0.9",
+    "direct": false,
+    "license": "BSD-3-Clause",
+    "purl": "pkg:pypi/httpcore@1.0.9",
+    "lookup": "URLError"
+  },
+  {
+    "name": "idna",
+    "version": "3.13",
+    "direct": false,
+    "license": "BSD-3-Clause",
+    "purl": "pkg:pypi/idna@3.13",
+    "lookup": "URLError"
+  },
+  {
+    "name": "numpy",
+    "version": "2.4.6",
+    "direct": false,
+    "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+    "purl": "pkg:pypi/numpy@2.4.6",
+    "lookup": "URLError"
+  },
+  {
+    "name": "scipy",
+    "version": "1.17.1",
+    "direct": false,
+    "license": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.\n All rights reserved.\n\n Redistribution and use in source",
+    "purl": "pkg:pypi/scipy@1.17.1",
+    "vulnerabilities": [],
+    "lookup": "success"
+  },
+  {
+    "name": "joblib",
+    "version": "1.5.3",
+    "direct": false,
+    "license": "BSD-3-Clause",
+    "purl": "pkg:pypi/joblib@1.5.3",
+    "lookup": "URLError"
+  },
+  {
+    "name": "narwhals",
+    "version": "2.22.1",
+    "direct": false,
+    "license": "MIT",
+    "purl": "pkg:pypi/narwhals@2.22.1",
+    "vulnerabilities": [],
+    "lookup": "success"
+  },
+  {
+    "name": "threadpoolctl",
+    "version": "3.6.0",
+    "direct": false,
+    "license": "BSD-3-Clause",
+    "purl": "pkg:pypi/threadpoolctl@3.6.0",
+    "vulnerabilities": [],
+    "lookup": "success"
+  },
+  {
+    "name": "colorama",
+    "version": "0.4.6",
+    "direct": false,
+    "license": "NOASSERTION",
+    "purl": "pkg:pypi/colorama@0.4.6",
+    "lookup": "URLError"
+  },
+  {
+    "name": "iniconfig",
+    "version": "2.3.1",
+    "direct": false,
+    "license": "MIT",
+    "purl": "pkg:pypi/iniconfig@2.3.1",
+    "lookup": "URLError"
+  },
+  {
+    "name": "packaging",
+    "version": "26.2",
+    "direct": false,
+    "license": "Apache-2.0 OR BSD-2-Clause",
+    "purl": "pkg:pypi/packaging@26.2",
+    "lookup": "URLError"
+  },
+  {
+    "name": "pluggy",
+    "version": "1.7.0",
+    "direct": false,
+    "license": "MIT",
+    "purl": "pkg:pypi/pluggy@1.7.0",
+    "vulnerabilities": [],
+    "lookup": "success"
+  },
+  {
+    "name": "Pygments",
+    "version": "2.20.0",
+    "direct": false,
+    "license": "BSD-2-Clause",
+    "purl": "pkg:pypi/pygments@2.20.0",
+    "vulnerabilities": [],
+    "lookup": "success"
+  },
+  {
+    "name": "annotated-types",
+    "version": "0.7.0",
+    "direct": false,
+    "license": "NOASSERTION",
+    "purl": "pkg:pypi/annotated-types@0.7.0",
+    "lookup": "URLError"
+  },
+  {
+    "name": "pydantic_core",
+    "version": "2.46.4",
+    "direct": false,
+    "license": "MIT",
+    "purl": "pkg:pypi/pydantic-core@2.46.4",
+    "vulnerabilities": [],
+    "lookup": "success"
+  },
+  {
+    "name": "argon2-cffi-bindings",
+    "version": "25.1.0",
+    "direct": false,
+    "license": "MIT",
+    "purl": "pkg:pypi/argon2-cffi-bindings@25.1.0",
+    "lookup": "URLError"
+  },
+  {
+    "name": "cffi",
+    "version": "2.0.0",
+    "direct": false,
+    "license": "MIT",
+    "purl": "pkg:pypi/cffi@2.0.0",
+    "vulnerabilities": [],
+    "lookup": "success"
+  },
+  {
+    "name": "pycparser",
+    "version": "3.0",
+    "direct": false,
+    "license": "BSD-3-Clause",
+    "purl": "pkg:pypi/pycparser@3.0",
+    "lookup": "URLError"
+  }
+]
